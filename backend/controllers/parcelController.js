@@ -1,5 +1,7 @@
 const Parcel = require('../models/Parcel');
 const Hub = require('../models/Hub');
+const Customer = require('../models/Customer');
+const parcelEvents = require('../events/parcelEvents');
 const calculateCharge = require('../utils/charge');
 const asyncHandler = require('../utils/asyncHandler');
 const httpError = require('../utils/httpError');
@@ -20,6 +22,13 @@ exports.createParcel = asyncHandler(async (req, res) => {
     serviceType,
     charge,
   });
+  const customer = await Customer.findById(req.user.id).select('email');
+  parcelEvents.emit('parcel-booked', {
+    trackingId: parcel.trackingId,
+    destinationCity: parcel.destinationCity,
+    email: customer ? customer.email : undefined,
+  });
+
   res.status(201).json({ success: true, data: parcel });
 });
 exports.getMyParcels = asyncHandler(async (req, res) => {
