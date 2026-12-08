@@ -1,0 +1,15 @@
+﻿
+> frontend@0.0.0 build
+> vite build
+
+[36mvite v8.4.2 [32mbuilding client environment for production...[36m[39m
+transforming...
+Γ£ô 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                       0.45 kB Γöé gzip:  0.29 kB
+dist/assets/index-DAteprXT.css        2.07 kB Γöé gzip:  0.81 kB
+dist/assets/AgentPanel-D32r8ezM.js    0.36 kB Γöé gzip:  0.28 kB
+dist/assets/index-CCMMk_DT.js       271.20 kB Γöé gzip: 86.42 kB
+
+[32mΓ£ô built in 1.19s[39m
