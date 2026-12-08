@@ -37,3 +37,13 @@ Observation: the main bundle is 1.52 kB larger after lazy loading. Vite adds a s
 ## Richardson Maturity Model
 The API reaches **Level 2**: it exposes resources through separate URIs (/hubs, /parcels, /auth) and uses the correct HTTP verbs (GET, POST, PATCH) with meaningful status codes (200, 201, 400, 401, 403, 404, 409).
 It does not reach Level 3 because responses carry no hypermedia links (HATEOAS) telling the client what actions are available next.
+
+## Task 5: Caching, Events and Scaling
+
+### Scaling Analysis
+
+Node-cache stores data in the memory of a single Node.js process. With three server instances, each instance has a separate cache. Updating a hub on one instance will not invalidate the cache on other instances. Redis can solve this by providing a shared cache.
+
+EventEmitter works only inside one Node.js process. If an instance crashes, pending notifications can be lost. A message queue such as RabbitMQ or BullMQ can provide distributed background processing and retries.
+
+JWT authentication is stateless, allowing requests to be handled by any server instance.
